@@ -2,6 +2,10 @@
 
 **Status:** TV UI prototype. This is not an APK-to-IPK conversion and does not yet include the original service integration or video playback.
 
+## Startup behavior
+- Launch directly into the Home screen
+- No login page, sign-in prompt, or account screen in the startup flow
+
 ## Current scope
 - 1920×1080 TV-first interface
 - Remote navigation (arrows, OK, Back)
@@ -10,7 +14,7 @@
 
 ## Not implemented
 - Original React Native source recovery
-- API host/configuration and account integration
+- API host/configuration or account integration
 - Live catalogue data or playback
 - DRM/access-control bypass
 
