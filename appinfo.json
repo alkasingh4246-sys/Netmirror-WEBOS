@@ -1,0 +1,11 @@
+{
+  "id": "com.alkasingh.netmirror.webos",
+  "version": "0.1.0",
+  "vendor": "NetMirror webOS Port",
+  "type": "web",
+  "main": "index.html",
+  "title": "NetMirror",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "resolution": "1920x1080"
+}
