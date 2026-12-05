@@ -24,7 +24,7 @@
       let items = await window.MediaAPI.catalog(view === "movies" ? "movie" : view === "series" ? "series" : "all");
       if (view === "watchlist") items = items.filter(x => watchlist.has(x.id));
       $("grid").replaceChildren(...items.map(makeCard));
-      setStatus(window.MEDIA_CONFIG.apiBaseUrl && !window.MEDIA_CONFIG.useDemoData ? "Configured API" : "Demo catalogue · API not connected");
+      setStatus(window.MEDIA_CONFIG.apiBaseUrl && !window.MEDIA_CONFIG.useDemoData ? "Connected catalogue API" : "Demo catalogue · API not connected");
       if (!items.length) $("grid").textContent = "Nothing here yet.";
     } catch (err) { setStatus(err.message); $("grid").textContent = "Could not load catalogue. Check API configuration."; }
   }
@@ -39,19 +39,44 @@
   function closeDetails() {
     $("details").classList.add("hidden"); if (lastFocus) lastFocus.focus();
   }
+  function showPlayerMessage(message) {
+    $("player-message").textContent = message;
+    $("player-message").classList.remove("hidden");
+  }
   async function playSelected() {
     if (!selected) return;
+    const video = $("video");
     try {
+      showPlayerMessage("Connecting to your authorised media provider…");
+      $("player").classList.remove("hidden");
       const result = await window.MediaAPI.playback(selected.id);
       if (!result || !result.url) throw new Error("Provider did not return a playable URL.");
-      $("video").src = result.url;
-      $("player-message").textContent = "";
-      $("player").classList.remove("hidden");
-      await $("video").play();
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      video.src = result.url;
+      video.load();
+      $("player-message").classList.add("hidden");
+      const playResult = video.play();
+      if (playResult && typeof playResult.catch === "function") {
+        await playResult.catch(() => {
+          showPlayerMessage("Press Play on the TV player controls to begin playback.");
+        });
+      }
     } catch (err) {
-      $("player-message").textContent = err.message;
-      $("player").classList.remove("hidden");
+      showPlayerMessage(err.message || "Unable to start playback.");
     }
+  }
+  videoErrorHandler();
+  function videoErrorHandler() {
+    $("video").addEventListener("error", () => {
+      const mediaError = $("video").error;
+      const code = mediaError ? mediaError.code : 0;
+      const detail = code === 4 ? "Unsupported media format or stream URL." :
+        code === 3 ? "The TV could not decode this media stream." :
+        "The stream could not be loaded. Check the URL, network, and provider permissions.";
+      showPlayerMessage(detail);
+    });
   }
   document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => render(b.dataset.view)));
   $("hero-action").addEventListener("click", () => render("movies"));
