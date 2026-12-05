@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" id="com.example.netmirrorwebos" version="0.1.0" viewmodes="fullscreen">
+  <name>NetMirror TV Interface</name>
+  <content src="index.html"/>
+  <description>TV-friendly media catalogue interface for an authorized media API.</description>
+  <access origin="*" subdomains="true"/>
+  <feature name="http://webostv.org/api/1.0/"/>
+</widget>
