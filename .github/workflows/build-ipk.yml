@@ -1,0 +1,46 @@
+name: Build webOS IPK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "webos-starter/**"
+      - ".github/workflows/build-ipk.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install webOS CLI
+        run: npm install --global @webos-tools/cli@3.2.6
+
+      - name: Select webOS TV profile
+        run: ares-config --profile tv
+
+      - name: Restore app icon
+        working-directory: webos-starter
+        run: base64 --decode icon.png.base64 > icon.png
+
+      - name: Build IPK
+        run: |
+          mkdir -p dist
+          ares-package ./webos-starter --outdir ./dist
+
+      - name: Upload IPK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: netmirror-webos-ipk
+          path: dist/*.ipk
+          if-no-files-found: error
+          retention-days: 14
