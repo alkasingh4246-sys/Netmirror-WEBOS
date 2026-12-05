@@ -1,0 +1,1 @@
+The webOS IPK build is automated with the GitHub Actions workflow at .github/workflows/build-ipk.yml. It restores icon.png from icon.png.base64, installs the official webOS CLI, and packages this folder.
