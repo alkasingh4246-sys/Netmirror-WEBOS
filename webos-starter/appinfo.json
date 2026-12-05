@@ -7,5 +7,6 @@
   "title": "Media TV",
   "icon": "icon.png",
   "largeIcon": "icon.png",
-  "resolution": "1920x1080"
+  "resolution": "1920x1080",
+  "requiredACG": []
 }
