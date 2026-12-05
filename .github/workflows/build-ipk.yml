@@ -48,7 +48,7 @@ jobs:
       - name: Build IPK
         run: |
           mkdir -p dist
-          ares-package ./webos-starter --outdir ./dist
+          ares-package --no-minify ./webos-starter --outdir ./dist
 
       - name: Upload IPK artifact
         uses: actions/upload-artifact@v4
