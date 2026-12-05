@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media TV</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">MEDIA<span>TV</span></div>
+    <nav id="nav">
+      <button class="nav-btn active" data-view="home">Home</button>
+      <button class="nav-btn" data-view="movies">Movies</button>
+      <button class="nav-btn" data-view="series">Series</button>
+      <button class="nav-btn" data-view="watchlist">My List</button>
+    </nav>
+    <div class="hint">Use ← ↑ ↓ → and OK</div>
+  </header>
+  <main>
+    <section id="hero" class="hero">
+      <div>
+        <p class="eyebrow">YOUR MEDIA LIBRARY</p>
+        <h1 id="hero-title">Welcome to your TV</h1>
+        <p id="hero-copy">Connect an authorized media catalogue in js/config.js.</p>
+        <button id="hero-action" class="primary focusable">Browse library</button>
+      </div>
+    </section>
+    <section class="toolbar">
+      <input id="search" class="focusable" type="search" placeholder="Search titles…" aria-label="Search titles">
+      <p id="status">Demo catalogue · API not connected</p>
+    </section>
+    <section id="content">
+      <h2 id="section-title">Featured</h2>
+      <div id="grid" class="grid"></div>
+    </section>
+  </main>
+  <div id="details" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="dialog">
+      <button id="close-details" class="close focusable">✕</button>
+      <p class="eyebrow" id="detail-type">TITLE</p>
+      <h2 id="detail-title"></h2>
+      <p id="detail-description"></p>
+      <div class="actions">
+        <button id="play-button" class="primary focusable">Play</button>
+        <button id="list-button" class="secondary focusable">＋ My List</button>
+      </div>
+    </div>
+  </div>
+  <div id="player" class="player hidden">
+    <video id="video" controls playsinline></video>
+    <button id="close-player" class="player-close focusable">Back</button>
+    <p id="player-message">Playback requires a valid media URL from your authorized provider.</p>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
